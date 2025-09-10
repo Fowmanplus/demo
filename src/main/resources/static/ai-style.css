@@ -1,0 +1,151 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    height: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f0f0f0;
+    padding: 10px 20px;
+}
+
+header a {
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 500;
+    color: black;
+    margin-right: 50px;
+}
+
+.logo {
+    margin-left: 30px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.personal-circle {
+    margin-right: 8px;
+    height: 25px;
+    width: 25px;
+    background-color: #CBEA7B;
+    border: none;
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+#main {
+    min-height: 634px;
+    background-color: #E4FFDC;
+}
+
+.result {
+    width: 90%;
+    min-height: 634px;
+    margin-left: 85px;
+    padding-bottom: 40px;
+    border-left:#C3C3C3 1px solid;
+    border-right:#C3C3C3 1px solid;
+    position: relative;
+    background-color: white;
+}
+
+.result h2 {
+    margin-top: 0;
+    padding-top: 30px;
+    margin-left: 40px;
+}
+
+#text_display {
+    width: 100%;
+    min-height: 100%;
+    margin-top: 30px;
+    margin-bottom: 10%;
+}
+
+.user-message {
+    font-size: 18px;
+    line-height: 28px;
+    background-color: #DEDEDE;
+    border-radius: 15px;
+    width: 50%;
+    min-height: 40px;
+    margin-left: 640px;
+    margin-bottom: 30px;
+    padding-left: 20px;
+    padding-top: 13px;
+    padding-bottom: 6px;
+    box-shadow: 1px 1px 1px 1px #D4D4D4;
+}
+
+.bot-message {
+    font-size: 18px;
+    line-height: 28px;
+    background-color: #F2F2F2;
+    width: 40%;
+    min-height: 40px;
+    border-radius: 15px;
+    padding-left: 20px;
+    padding-top: 17px;
+    padding-bottom: 7px;
+    margin-top: 13px;
+    margin-left: 18px;
+    margin-bottom: 30px;
+}
+
+.input-question {
+    margin-top: 5px;
+    margin-left: 75px;
+    width: 60%;
+    height: 140px;
+    position: fixed;
+    padding-left: 120px;
+    padding-top: 10px;
+    border: #C3C3C3 1px solid;
+    background-color: white;
+    border-radius: 20px;
+    top: 650px;
+    left: 170px;
+    display: block;
+    z-index: 1;
+    box-shadow: 1px 1px 1px 1px #E6E6E6;
+}
+
+.input-question input {
+    border-radius: 10px;
+    padding-left: 10px;
+    padding-right: 115px;
+    width: 70%;
+    height: 43px;
+}
+
+.input-question button {
+    margin-left: -115px;
+    width: 100px;
+    height: 40px;
+    border-radius: 10px;
+    background-color: #CBEA7B;
+    cursor: pointer;
+}
+
+#refresh {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 60px;
+    float: right;
+}
+
+.returnIndex {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    padding-right: 9px;
+    display: flex;
+    position: fixed;
+    top: 600px;
+    left: 20px;
+}

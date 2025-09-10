@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>添加菜谱</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f7f6;
+      font-family: Arial, sans-serif;
+    }
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      padding: 20px;
+    }
+    form {
+      width: 100%;
+      max-width: 800px;
+      background-color: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      padding: 30px 40px;
+      overflow-y: auto;
+    }
+    h2 {
+      text-align: center;
+      color: #354f52;
+      margin-bottom: 30px;
+    }
+    label {
+      display: block;
+      margin-top: 20px;
+      font-size: 16px;
+      color: #333;
+    }
+    input[type="text"],
+    input[type="number"],
+    textarea,
+    input[type="file"] {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+    textarea {
+      resize: vertical;
+    }
+    button {
+      width: 100%;
+      margin-top: 30px;
+      padding: 14px;
+      background-color: #52796f;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 17px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #354f52;
+    }
+
+    @media (max-width: 768px) {
+      form {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <form id="recipeForm" enctype="multipart/form-data">
+    <h2>添加菜谱</h2>
+
+    <label for="recipeName">菜谱名称</label>
+    <input type="text" id="recipeName" name="recipeName" required>
+
+    <label for="ingredients">所需食材</label>
+    <textarea id="ingredients" name="ingredients" rows="4" required></textarea>
+
+    <label for="cookingMethod">烹饪方法</label>
+    <textarea id="cookingMethod" name="cookingMethod" rows="4" required></textarea>
+
+    <label for="power">菜谱能量（单位：千卡）</label>
+    <input type="number" id="power" name="power" required>
+
+    <label for="photo">菜谱图片</label>
+    <input type="file" id="photo" name="photo" accept="image/*" required>
+
+    <button type="submit">提交菜谱</button>
+  </form>
+</div>
+
+<script>
+  document.getElementById("recipeForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const formData = new FormData();
+    formData.append("file", document.getElementById("photo").files[0]);
+
+    const uploadResponse = await fetch("/admin/uploadImage", {
+      method: "POST",
+      body: formData
+    });
+
+    const imagePath = await uploadResponse.text();
+
+    if (!uploadResponse.ok) {
+      alert("图片上传失败: " + imagePath);
+      return;
+    }
+
+    const recipeData = {
+      recipeName: document.getElementById("recipeName").value,
+      ingredients: document.getElementById("ingredients").value,
+      cookingMethod: document.getElementById("cookingMethod").value,
+      power: document.getElementById("power").value,
+      photoURL: imagePath
+    };
+
+    const response = await fetch("/admin/recipe", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(recipeData)
+    });
+
+    if (response.ok) {
+      alert("添加成功");
+      location.href = "/admin_dashboard.html";
+    } else {
+      const error = await response.text();
+      alert("添加失败: " + error);
+    }
+  });
+</script>
+</body>
+</html>

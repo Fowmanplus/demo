@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人中心</title>
+    <link rel="stylesheet" href="./person.css">
+</head>
+<body>
+<header>
+    <div class="oblong"></div>
+    <div class="userName">username</div>
+    <div class="logo">饮食健康小助手</div>
+</header>
+<div class="main">
+<!--    <div class="information">-->
+        <form id="information">
+            <label>身高<input type="text" placeholder="180 cm" id = 'height'></label>
+            <label>体重<input type="text" placeholder="70 kg" id="weight"></label>
+            <label>年龄<input type="text" placeholder="70 岁" id="age"></label>
+            <div id="select1">
+                性别<label><input type="radio" name="sex" value="boy">男</label>
+                <label><input type="radio" name="sex" value="girl" >女</label>
+            </div>
+            <div id="select2" style="margin-left: 24.4%">
+                饮食类型<label><input type="radio" name="eat" value="normal">普通的</label>
+                <label><input type="radio" name="eat" value="meat">肉食主义</label>
+                <label><input type="radio" name="eat" value="vegt">素食主义</label>
+            </div>
+<!--        17.5%-->
+            <input type="submit" value="修改" id="update">
+        </form>
+<!--    </div>-->
+</div>
+<script src="./person-info.js"></script>
+</body>
+</html>

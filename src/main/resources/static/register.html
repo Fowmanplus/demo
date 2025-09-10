@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>注册 - 饮食健康小助手</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="page-wrapper">
+    <div class="container">
+        <div class="logo-container">
+            <img src="./images/chef-hat.png" alt="Logo" class="logo-icon">
+            <div>
+                <h1 class="logo-text">饮食健康小助手</h1>
+                <p class="logo-subtext">保障你的健康</p>
+            </div>
+        </div>
+
+        <div class="auth-tabs">
+            <a href="./login.html" class="auth-tab">登录</a>
+            <a href="./register.html" class="auth-tab active">注册</a>
+        </div>
+
+        <form id="registerForm">
+            <div class="form-group">
+                <input type="email" id="email" name="email" placeholder="请输入邮箱" required>
+            </div>
+            <div class="form-group">
+                <input type="password" id="password" name="password" placeholder="请输入密码" required>
+            </div>
+
+            <button type="submit" class="login-btn">点击注册</button>
+        </form>
+    </div>
+    <div class="auth-illustration"></div>
+</div>
+
+<script>
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const formData = {
+            email: document.getElementById('email').value,
+            password: document.getElementById('password').value
+        };
+
+        try {
+            console.log('发送注册请求:', formData);
+            const response = await fetch('/register', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            });
+
+            console.log('注册响应状态:', response.status);
+            const data = await response.json();
+            console.log('注册响应数据:', data);
+
+            if (response.ok) {
+                alert('注册成功！');
+                window.location.href = '/login.html';
+            } else {
+                alert('注册失败：' + (data.message || '未知错误'));
+            }
+        } catch (error) {
+            console.error('注册详细错误：', error);
+            alert('注册失败：请检查网络连接或联系管理员');
+        }
+    });
+</script>
+</body>
+</html>

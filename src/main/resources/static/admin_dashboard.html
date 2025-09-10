@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>管理员后台 - 饮食健康小助手</title>
+    <link rel="stylesheet" href="dashboard.css" />
+    <!-- 简单内联样式，用于模态框 -->
+    <style>
+        /* 灰色蒙层 */
+        .modal-backdrop {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.4);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        /* 对话框 */
+        .modal {
+            background: #fff;
+            border-radius: 8px;
+            width: 400px;
+            max-width: 90%;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .modal-header {
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+        .modal-body .form-group {
+            margin-bottom: 12px;
+        }
+        .modal-body .form-group label {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 14px;
+            color: #333;
+        }
+        .modal-body .form-group input,
+        .modal-body .form-group select {
+            width: 100%;
+            padding: 6px 8px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .modal-footer {
+            text-align: right;
+            margin-top: 16px;
+        }
+        .modal-footer button {
+            padding: 6px 14px;
+            margin-left: 8px;
+            font-size: 14px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .btn-cancel {
+            background: #ccc;
+            color: #333;
+        }
+        .btn-save {
+            background: #4caf50;
+            color: #fff;
+        }
+        .btn-cancel:hover { background: #b3b3b3; }
+        .btn-save:hover { background: #449d48; }
+    </style>
+</head>
+<body>
+<div class="top-right-actions" style="position: fixed; top: 20px; right: 20px; z-index: 1000;">
+    <button class="add-recipe-btn" onclick="location.href='add-recipe.html'">➕ 添加菜谱</button>
+</div>
+<div class="wrapper">
+    <!-- 左侧导航栏 -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>管理员后台</h2>
+        </div>
+        <nav class="nav">
+            <ul>
+                <li class="nav-item active" data-target="recipe-section">
+                    <span class="nav-icon">🍲</span>
+                    <span class="nav-text">菜谱信息</span>
+                </li>
+                <li class="nav-item" data-target="user-section">
+                    <span class="nav-icon">👥</span>
+                    <span class="nav-text">用户信息</span>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">
+            <button id="logoutBtn">退出登录</button>
+        </div>
+    </aside>
+
+    <!-- 右侧内容区域 -->
+    <main class="content">
+        <!-- 菜谱信息 区块（保持不变） -->
+        <section id="recipe-section" class="content-section">
+            <h3>菜谱信息</h3>
+            <p>以下为“菜谱信息”列表，管理员可在此进行编辑或删除。</p>
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>菜谱ID</th>
+                    <th>菜谱名称</th>
+                    <th>所需食材</th>
+                    <th>烹饪方法</th>
+                    <th>图片</th>
+                    <th>菜谱能量</th>
+                    <th>操作</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>1001</td>
+                    <td>清炒西兰花</td>
+                    <td>西兰花、蒜、食用油、盐</td>
+                    <td>炒</td>
+                    <td><img src="./images/broccoli.jpg" alt="西兰花" class="thumb"></td>
+                    <td>120kcal</td>
+                    <td>
+                        <button class="edit-btn">编辑</button>
+                        <button class="delete-btn">删除</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>1002</td>
+                    <td>红烧肉</td>
+                    <td>五花肉、糖、酱油、生姜</td>
+                    <td>炖</td>
+                    <td><img src="./images/braised-pork.jpg" alt="红烧肉" class="thumb"></td>
+                    <td>450kcal</td>
+                    <td>
+                        <button class="edit-btn">编辑</button>
+                        <button class="delete-btn">删除</button>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 用户信息 区块 -->
+        <section id="user-section" class="content-section hide">
+            <h3>用户信息</h3>
+            <p>以下为“用户信息”列表，管理员可在此进行编辑或删除。</p>
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>用户ID</th>
+                    <th>性别</th>
+                    <th>身高 (cm)</th>
+                    <th>体重 (kg)</th>
+                    <th>BMI</th>
+                    <th>饮食类型</th>
+                    <th>操作</th>
+                </tr>
+                </thead>
+                <tbody id="userTableBody">
+                <!-- JS 运行后会动态填充此处 -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+</div>
+<!-- 编辑菜谱信息的模态对话框 -->
+<div id="recipeModalBackdrop" class="modal-backdrop">
+    <div class="modal">
+        <div class="modal-header">编辑菜谱信息</div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label for="modalRecipeID">菜谱ID</label>
+                <input type="text" id="modalRecipeID" disabled>
+            </div>
+            <div class="form-group">
+                <label for="modalRecipeName">菜谱名称</label>
+                <input type="text" id="modalRecipeName">
+            </div>
+            <div class="form-group">
+                <label for="modalIngredients">所需食材</label>
+                <input type="text" id="modalIngredients">
+            </div>
+            <div class="form-group">
+                <label for="modalMethod">烹饪方法</label>
+                <input type="text" id="modalMethod">
+            </div>
+            <div class="form-group">
+                <label for="modalPhotoUrl">图片地址(URL)</label>
+                <input type="text" id="modalPhotoUrl">
+                <input type="file" id="uploadFileInput" accept="image/*" style="margin-top:8px;">
+                <button type="button" onclick="uploadImage()" style="margin-top:6px;">上传图片</button>
+            </div>
+            <div class="form-group">
+                <label for="modalPower">菜谱能量</label>
+                <input type="text" id="modalPower">
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-cancel" onclick="closeRecipeModal()">取消</button>
+            <button class="btn-save" onclick="saveRecipe()">保存</button>
+        </div>
+    </div>
+</div>
+
+<!-- 编辑用户信息的模态对话框 -->
+<div id="editModalBackdrop" class="modal-backdrop">
+    <div class="modal">
+        <div class="modal-header">编辑用户信息</div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label for="modalEmail">用户ID (Email)</label>
+                <input type="text" id="modalEmail" disabled>
+            </div>
+            <div class="form-group">
+                <label for="modalSex">性别</label>
+                <select id="modalSex">
+                    <option value="男">男</option>
+                    <option value="女">女</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="modalHeight">身高 (cm)</label>
+                <input type="number" id="modalHeight" step="0.1" min="0">
+            </div>
+            <div class="form-group">
+                <label for="modalWeight">体重 (kg)</label>
+                <input type="number" id="modalWeight" step="0.1" min="0">
+            </div>
+            <div class="form-group">
+                <label for="modalEat">饮食类型</label>
+                <select id="modalEat">
+                    <option value="普通">普通</option>
+                    <option value="肉食主义">肉食主义</option>
+                    <option value="素食主义">素食主义</option>
+                </select>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="user-btn-cancel">取消</button>
+            <button class="user-btn-save">保存</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // --- 导航切换逻辑 ---
+    const navItems = document.querySelectorAll('.nav-item');
+    const sections = document.querySelectorAll('.content-section');
+    navItems.forEach(item => {
+        item.addEventListener('click', () => {
+            navItems.forEach(i => i.classList.remove('active'));
+            item.classList.add('active');
+            const targetId = item.getAttribute('data-target');
+            sections.forEach(sec => {
+                if (sec.id === targetId) sec.classList.remove('hide');
+                else sec.classList.add('hide');
+            });
+            if (targetId === 'user-section') {
+                loadUserInfo();
+            }
+        });
+    });
+
+    // 退出登录
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+        sessionStorage.removeItem('admin');
+        window.location.href = 'admin_login.html';
+    });
+
+    // --- 加载用户数据并渲染表格 ---
+    async function loadUserInfo() {
+        try {
+            const resp = await fetch('/admin/users', {
+                method: 'GET',
+                headers: { 'Accept': 'application/json' }
+            });
+            if (!resp.ok) throw new Error('状态码 ' + resp.status);
+            const users = await resp.json();
+            const tbody = document.getElementById('userTableBody');
+            tbody.innerHTML = '';
+
+            users.forEach(user => {
+                const tr = document.createElement('tr');
+
+                // 用户ID
+                const tdEmail = document.createElement('td');
+                tdEmail.textContent = user.email || '';
+                tr.appendChild(tdEmail);
+
+                // 性别
+                const tdSex = document.createElement('td');
+                tdSex.textContent = user.sex || '';
+                tr.appendChild(tdSex);
+
+                // 身高
+                const tdHeight = document.createElement('td');
+                tdHeight.textContent = user.height != null ? user.height.toFixed(1) : '';
+                tr.appendChild(tdHeight);
+
+                // 体重
+                const tdWeight = document.createElement('td');
+                tdWeight.textContent = user.weight != null ? user.weight.toFixed(1) : '';
+                tr.appendChild(tdWeight);
+
+                // BMI
+                const tdBmi = document.createElement('td');
+                tdBmi.textContent = user.bmi != null ? user.bmi.toFixed(1) : '';
+                tr.appendChild(tdBmi);
+
+                // 饮食类型
+                const tdEat = document.createElement('td');
+                tdEat.textContent = user.eat || '';
+                tr.appendChild(tdEat);
+
+                // 操作按钮
+                const tdOps = document.createElement('td');
+                // 编辑
+                const editBtn = document.createElement('button');
+                editBtn.textContent = '编辑';
+                editBtn.className = 'edit-btn';
+                editBtn.addEventListener('click', () => openEditModal(user));
+                tdOps.appendChild(editBtn);
+                // 删除
+                const delBtn = document.createElement('button');
+                delBtn.textContent = '删除';
+                delBtn.className = 'delete-btn';
+                delBtn.addEventListener('click', () => deleteUser(user.email));
+                tdOps.appendChild(delBtn);
+
+                tr.appendChild(tdOps);
+                tbody.appendChild(tr);
+            });
+        } catch (error) {
+            console.error('加载用户信息失败', error);
+            alert('加载用户信息失败，请稍后重试');
+        }
+    }
+
+    // --- 删除用户函数 ---
+    async function deleteUser(email) {
+        if (!confirm(`确定要删除用户 ${email} 吗？此操作不可恢复。`)) return;
+        try {
+            const resp = await fetch('/admin/user/' + encodeURIComponent(email), {
+                method: 'DELETE'
+            });
+            if (resp.ok) {
+                alert('删除成功');
+                loadUserInfo(); // 重新刷新表格
+            } else {
+                const err = await resp.json();
+                alert('删除失败：' + (err.message || resp.status));
+            }
+        } catch (error) {
+            console.error('删除请求出错', error);
+            alert('删除失败，请检查网络或稍后重试');
+        }
+    }
+
+    // --- 编辑模态框相关 ---
+    document.addEventListener('DOMContentLoaded', () => {
+        console.log('DOM fully loaded'); // 看这个是否打印
+
+        const modalBackdrop = document.getElementById('editModalBackdrop');
+        const modalEmail    = document.getElementById('modalEmail');
+        const modalSex      = document.getElementById('modalSex');
+        const modalHeight   = document.getElementById('modalHeight');
+        const modalWeight   = document.getElementById('modalWeight');
+        const modalEat      = document.getElementById('modalEat');
+        const btnCancel     = document.querySelector('.user-btn-cancel');
+        const btnSave       = document.querySelector('.user-btn-save');
+
+        let currentEditUser = null;
+
+        btnCancel.addEventListener('click', () => {
+            console.log('取消按钮点击');
+        });
+
+        btnSave.addEventListener('click', () => {
+            console.log('保存按钮点击');
+        });
+
+        function closeEditModal() {
+            const modalBackdrop = document.getElementById('editModalBackdrop');
+            modalBackdrop.style.display = 'none';
+            console.log('模态框已关闭');
+        }
+
+        function openEditModal(user) {
+            currentEditUser = user;
+
+            console.log('打开模态框，按钮绑定');
+
+            modalEmail.value  = user.email || '';
+            modalSex.value    = user.sex || '';
+            modalHeight.value = user.height != null ? user.height : '';
+            modalWeight.value = user.weight != null ? user.weight : '';
+            modalEat.value    = user.eat || '普通';
+
+            // 显示模态框
+            modalBackdrop.style.display = 'flex';
+
+            // 事件绑定放到这里，防止没选到
+            document.querySelector('.user-btn-cancel').onclick = () => {
+                closeEditModal();
+            };
+
+            document.querySelector('.user-btn-save').onclick = async () => {
+                if (!currentEditUser) return;
+
+                const updated = {
+                    email: modalEmail.value,
+                    sex: modalSex.value,
+                    height: parseFloat(modalHeight.value),
+                    weight: parseFloat(modalWeight.value),
+                    eat: modalEat.value
+                };
+
+                if (isNaN(updated.height) || isNaN(updated.weight)) {
+                    alert('请输入合法的身高和体重');
+                    return;
+                }
+
+                try {
+                    const resp = await fetch('/admin/user', {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(updated)
+                    });
+                    const result = await resp.json();
+                    if (resp.ok) {
+                        alert('更新成功');
+                        closeEditModal();
+                        loadUserInfo();
+                    } else {
+                        alert('更新失败：' + (result.message || resp.status));
+                    }
+                } catch (error) {
+                    console.error('更新请求出错', error);
+                    alert('更新失败，请检查网络或稍后重试');
+                }
+            };
+        }
+
+
+        // 暴露 openEditModal 函数以便外部调用
+        window.openEditModal = openEditModal;
+    });
+
+
+    // 页面加载后默认显示“菜谱信息”，不自动加载用户
+</script>
+<script>
+    // --- 加载菜谱数据并渲染 ---
+    async function loadRecipeInfo() {
+        try {
+            const resp = await fetch('/admin/recipes', { method: 'GET' });
+            if (!resp.ok) throw new Error('状态码 ' + resp.status);
+            const recipes = await resp.json();
+            const tbody = document.querySelector('#recipe-section tbody');
+            tbody.innerHTML = '';
+
+            recipes.forEach(recipe => {
+                const tr = document.createElement('tr');
+
+                tr.innerHTML = `
+                    <td>${recipe.recipeID}</td>
+                    <td>${recipe.recipeName}</td>
+                    <td>${recipe.ingredients}</td>
+                    <td>${recipe.cookingMethod}</td>
+                    <td><img src="${recipe.photoURL}" class="thumb" /></td>
+                    <td>${recipe.power}</td>
+                    <td>
+                        <button class="edit-btn" onclick='openRecipeModal(${JSON.stringify(recipe)})'>编辑</button>
+                        <button class="delete-btn" onclick='deleteRecipe("${recipe.recipeID}")'>删除</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        } catch (error) {
+            console.error('加载菜谱失败', error);
+            alert('加载菜谱信息失败，请稍后重试');
+        }
+    }
+
+    // --- 打开编辑模态框 ---
+    function openRecipeModal(recipe) {
+        document.getElementById('modalRecipeID').value = recipe.recipeID;
+        document.getElementById('modalRecipeName').value = recipe.recipeName;
+        document.getElementById('modalIngredients').value = recipe.ingredients;
+        document.getElementById('modalMethod').value = recipe.cookingMethod;
+        document.getElementById('modalPhotoUrl').value = recipe.photoURL;
+        document.getElementById('modalPower').value = recipe.power;
+        document.getElementById('recipeModalBackdrop').style.display = 'flex';
+    }
+
+    // --- 关闭模态框 ---
+    function closeRecipeModal() {
+        document.getElementById('recipeModalBackdrop').style.display = 'none';
+    }
+
+    // --- 保存菜谱修改 ---
+    async function saveRecipe() {
+        const recipe = {
+            recipeID: document.getElementById('modalRecipeID').value,
+            recipeName: document.getElementById('modalRecipeName').value,
+            ingredients: document.getElementById('modalIngredients').value,
+            cookingMethod: document.getElementById('modalMethod').value,
+            photoURL: document.getElementById('modalPhotoUrl').value,
+            power: document.getElementById('modalPower').value
+        };
+
+        try {
+            const resp = await fetch('/admin/recipe/' + encodeURIComponent(recipe.recipeID), {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(recipe)
+            });
+
+            if (resp.ok) {
+                alert('修改成功');
+                closeRecipeModal();
+                loadRecipeInfo();
+            } else {
+                const err = await resp.json();
+                alert('保存失败：' + (err.message || resp.status));
+            }
+        } catch (error) {
+            console.error('保存请求出错', error);
+            alert('保存失败，请稍后重试');
+        }
+    }
+
+    // --- 删除菜谱 ---
+    async function deleteRecipe(recipeID) {
+        if (!confirm(`确定要删除菜谱 ${recipeID} 吗？`)) return;
+
+        try {
+            const resp = await fetch('/admin/recipe/' + encodeURIComponent(recipeID), {
+                method: 'DELETE'
+            });
+
+            if (resp.ok) {
+                alert('删除成功');
+                loadRecipeInfo();
+            } else {
+                const err = await resp.json();
+                alert('删除失败：' + (err.message || resp.status));
+            }
+        } catch (error) {
+            console.error('删除请求出错', error);
+            alert('删除失败，请稍后重试');
+        }
+    }
+
+    // 页面初始化时加载菜谱
+    window.addEventListener('load', () => {
+        loadRecipeInfo();
+    });
+</script>
+
+<script>
+    async function uploadImage() {
+        const fileInput = document.getElementById('uploadFileInput');
+        if (fileInput.files.length === 0) {
+            alert('请先选择一张图片文件');
+            return;
+        }
+
+        const file = fileInput.files[0];
+        const formData = new FormData();
+        formData.append('file', file);
+
+        try {
+            const resp = await fetch('/admin/uploadImage', {
+                method: 'POST',
+                body: formData
+            });
+
+            if (resp.ok) {
+                // 这里后端返回的是纯文本URL，直接用 text() 获取
+                const imageUrl = await resp.text();
+
+                // 自动填入图片URL输入框
+                document.getElementById('modalPhotoUrl').value = imageUrl;
+                alert('图片上传成功，URL已填写');
+            } else {
+                const err = await resp.text();
+                alert('图片上传失败：' + err);
+            }
+        } catch (error) {
+            console.error('上传请求出错', error);
+            alert('上传失败，请稍后重试');
+        }
+    }
+
+</script>
+
+</body>
+</html>

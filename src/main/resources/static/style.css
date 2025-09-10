@@ -1,0 +1,297 @@
+#prevSalad, #nextSalad {
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.3);
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#prevSalad:hover, #nextSalad:hover {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+
+/* 全局样式 */
+body {
+    font-family:Arial,sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* 头部样式 */
+header {
+    background-color: white;
+    display: flex;
+    justify-content:space-between;
+    align-items: center;
+    padding: 10px 20px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+
+nav ul li {
+    margin-left: 20px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #333;
+}
+
+
+/* 搜索框样式 */
+.search-container {
+    display: flex;
+    margin-left: auto;
+}
+.search-container input {
+    padding: 5px 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px 5px 5px 5px;
+}
+
+.search-container button {
+    margin-left: 15px;
+    padding: 5px 10px;
+    background-color: #CBEA7B;
+    color: black;
+    border: none;
+    border-radius: 5px 5px 5px 5px;
+    cursor: pointer;
+}
+
+.personal-circle{
+    margin-top: 8px;
+    margin-right: 8px;
+    height: 20px;
+    width: 20px;
+    background-color: #CBEA7B;
+    border: none;
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+/* 轻食沙拉标题样式 */
+.salad-title {
+    padding: 40px 0;
+    background-color: white;
+    position: relative;
+    overflow: hidden;
+    height: 500px;
+}
+
+.salad-title-container {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    height: 100%;
+}
+
+.salad-item {
+    width: 100%;
+    min-width: 100%;
+    height: 500px;
+    display: flex;
+    background-color: #CBEA7B;
+    flex-direction: initial;
+    justify-content: center;
+}
+
+.introduce{
+    margin-top: 50px;
+    flex-direction: column;
+    padding-left: 100px;
+}
+
+.food_image{
+    max-height: 500px; /* 将图片最大宽度设置为页面宽度的30%，你可以根据需要调整这个比例 */
+    width: auto; /* 保持图片的宽高比 */
+    float: right;
+    margin-left: 420px;
+}
+
+
+.salad-title h1 {
+    font-size: 36px;
+    margin-top: 40px;
+    margin-left: 160px;
+}
+
+.salad-title p {
+    font-size: 18px;
+    width: 400px;
+    margin-left: 70px;
+    margin-top: 50px;
+    color: #777;
+}
+.introduce button{
+    background-color: #000000;
+    color: #FFFFFF;
+    margin-top: 70px;
+    margin-left: 200px;
+    border-radius: 15px;
+    width: 160px;
+    height: 40px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.introduce button:hover {
+    background-color: #333333;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+}
+
+#prevSalad, #nextSalad {
+    display: block;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: transparent;
+    border: none;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+#prevSalad {
+    left: 20px;
+}
+
+#nextSalad {
+    right: 20px;
+}
+
+/* AI输入框样式 */
+.ai-input {
+    text-align: center;
+    width: 1280px;
+    height: 430px;
+    margin: 40px auto 0; /* 顶部 40px，左右自动，底部 0 */
+    padding-top: 10px;
+    background-image: url("./images/ai-background.png");
+    background-size: 100% auto;
+}
+
+.ai-input h2 {
+    margin-top: 100px;
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.ai-input button {
+    margin-top: 50px;
+    background-color: #000;
+    height: 80px;
+    width: 300px;
+    position: relative;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-size: 24px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* 分类样式 */
+.categories {
+    text-align: center;
+    padding: 40px 0;
+}
+
+.categories h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.category-icons{
+    display: flex;
+    justify-content: center;
+}
+
+.category-icons img {
+    margin-top: 30px;
+    width: 80px;
+    height: 80px;
+}
+
+.category-icons p{
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.icons{
+    margin-left: 45px;
+    background-image: linear-gradient(#FFFFFF,#F3F5F0);
+    border-radius: 20px;
+    margin-right: 40px;
+    width: 120px;
+    height: 180px;
+}
+
+/* 食物展示样式 */
+.food-display {
+    text-align: center;
+    padding: 40px 0;
+}
+
+.food-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 1300px; /* 限制总宽度，控制每行显示数 */
+    margin: 0 auto;
+    gap: 30px; /* 卡片间距 */
+}
+
+.food-card {
+    width: 300px;
+    height: 300px;
+    background-color: #CBEA7B;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    box-sizing: border-box;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+}
+
+.food-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.food-card h3 {
+    font-size: 20px;
+    text-align: center;
+    margin: 0;
+    color: #333;
+}
+
+
+/* 页脚样式 */
+footer {
+    text-align: center;
+    padding: 20px 0;
+    background-color: #f9f9f9;
+}

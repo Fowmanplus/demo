@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>管理员注册 - 饮食健康小助手</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page-wrapper">
+    <div class="container">
+        <div class="logo-container">
+            <img src="./images/chef-hat.png" alt="Logo" class="logo-icon">
+            <div>
+                <h1 class="logo-text">饮食健康小助手</h1>
+                <p class="logo-subtext">管理员注册</p>
+            </div>
+        </div>
+
+        <div class="auth-tabs">
+            <a href="admin_login.html" class="auth-tab">登录</a>
+            <a href="admin_register.html" class="auth-tab active">注册</a>
+        </div>
+
+        <form id="registerForm">
+            <div class="form-group">
+                <input type="number" id="manageSno" name="manageSno" placeholder="管理员账号" required>
+            </div>
+            <div class="form-group">
+                <input type="password" id="managePassword" name="managePassword" placeholder="密码" required>
+            </div>
+            <div class="form-group">
+                <input type="password" id="confirmPassword" placeholder="确认密码" required>
+            </div>
+
+            <button type="submit" class="register-btn">注册</button>
+
+            <div class="terms">
+                <label><input type="checkbox" id="agreeTerms"> 我已阅读并同意 <a href="#">服务条款</a> 和 <a href="#">隐私政策</a></label>
+            </div>
+        </form>
+    </div>
+
+    <div class="auth-illustration"></div>
+</div>
+
+<script>
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        // 检查是否同意条款
+        if (!document.getElementById('agreeTerms').checked) {
+            alert('请阅读并同意服务条款和隐私政策');
+            return;
+        }
+
+        const pwd = document.getElementById('managePassword').value;
+        const cpwd = document.getElementById('confirmPassword').value;
+        if (pwd !== cpwd) {
+            alert('两次输入的密码不一致');
+            return;
+        }
+
+        const payload = {
+            manageSno: parseInt(document.getElementById('manageSno').value),
+            managePassword: parseInt(pwd)
+        };
+
+        try {
+            const response = await fetch('/admin/register', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                alert('注册成功，请登录');
+                window.location.href = 'admin_login.html';
+            } else {
+                alert('注册失败：' + (data.message || '未知错误'));
+            }
+        } catch (error) {
+            console.error('注册请求失败：', error);
+            alert('网络错误，请稍后重试');
+        }
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>首页</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- 顶部导航栏 -->
+<header>
+    <div class="logo">饮食健康小助手</div>
+    <nav>
+        <ul>
+            <li class="search-container">
+
+                <form action="indexfood.html" method="get">
+                    <input type="text" name="search" placeholder="搜索" required>
+                    <button type="submit">搜索</button>
+                </form>
+
+            </li>
+            <li><a href="./personal.html"><button class="personal-circle"></button>个人中心</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- 轻食沙拉标题 -->
+<section class="salad-title">
+    <div class="salad-title-container" id="carousel-container">
+        <!-- JS 会动态插入每一项 -->
+    </div>
+    <button id="prevSalad"> &lt; </button>
+    <button id="nextSalad"> &gt; </button>
+
+</section>
+
+<!-- AI输入框 -->
+<div class="ai-input">
+    <h2>告诉AI你需要什么</h2>
+    <a href="ai_chat.html"><button>点击即转换到AI对话...</button></a>
+</div>
+
+<!-- 分类 -->
+<section class="categories">
+    <h2>分类</h2>
+    <div class="category-icons">
+        <div class="icons">
+            <img src="./images/rice.png" alt="早餐">
+            <p>早餐</p>
+        </div>
+        <div class="icons">
+            <img src="./images/vegetable.png" alt="蔬菜">
+            <p>蔬菜</p>
+        </div>
+        <div class="icons">
+            <img src="./images/meat.png" alt="肉类">
+            <p>肉类</p>
+        </div>
+        <div class="icons">
+            <img src="./images/cake.png" alt="甜点">
+            <p>甜点</p>
+        </div>
+        <div class="icons">
+            <img src="./images/sandwich.png" alt="午餐">
+            <p>午餐</p>
+        </div>
+        <div class="icons">
+            <img src="./images/chocolate.png" alt="巧克力">
+            <p>巧克力</p>
+        </div>
+    </div>
+</section>
+
+<!-- 食物展示 -->
+<section class="food-display">
+    <h2>简单可口的食物</h2>
+    <div id="dynamic-food-cards" class="food-cards">
+        <!-- JS 动态插入菜谱卡片 -->
+    </div>
+</section>
+
+
+
+<!-- 页脚 -->
+<footer>
+    <p>© 2024 轻食健康小助手. All rights reserved.</p>
+</footer>
+
+<script src="script.js">
+    console.log("script.js 加载成功");
+</script>
+</body>
+</html>
+
